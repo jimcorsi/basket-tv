@@ -116,10 +116,13 @@ function drawNba(){
   const tn=todayStr,hm=nowHM;
   let rows=D.nba.filter(r=>r.data>tn||(r.data===tn&&r.ora>=hm)).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));
   if(!nbaAll)rows=rows.filter(r=>[0,6].includes(wd(r.data)));
-  const feat=rows.filter(r=>r.canale),rest=rows.filter(r=>!r.canale);
+  const nx=rows.slice(0,8),after=rows.slice(8);
+  const f0=rows.filter(r=>r.canale)[0];
+  const feat=after.filter(r=>r.canale&&r!==f0),rest=after.filter(r=>!r.canale);
   let h='<div class="chips"><button data-n="we" aria-selected="'+(!nbaAll)+'">Solo weekend</button><button data-n="all" aria-selected="'+nbaAll+'">Tutte</button></div>';
-  if(feat[0])h+=hero('In primo piano · Prime Video / NOW',nbaM(feat[0]),feat[0].canale,feat[0]);
-  if(feat.length>1)h+='<div class="day" style="margin-top:14px">Su Prime Video e NOW ('+feat.length+')</div>'+groupDays(feat.slice(1),nbaRow);
+  if(nx[0])h+='<div class="day" style="margin-top:14px">Prossime partite NBA</div>'+groupDays(nx,nbaRow);
+  if(f0)h+=hero('In primo piano · Prime Video / NOW',nbaM(f0),f0.canale,f0);
+  if(feat.length)h+='<div class="day" style="margin-top:14px">Altre su Prime Video e NOW ('+feat.length+')</div>'+groupDays(feat,nbaRow);
   h+='<details><summary>Altre partite NBA ('+rest.length+')</summary>'+groupDays(rest,nbaRow)+'</details>';
   h+='<div class="note">Calendario completo: NBA.com (orari ET convertiti in ora italiana; non incluse le partite NBA Cup dal 4 all\'11 dicembre, ancora da definire). Prime Video: partite in esclusiva in Italia, comprese quelle in prima serata. Sky Sport / NOW: finora solo le 5 del Christmas Day; Sky pubblica le altre pochi giorni prima, controlla <a href="https://sport.sky.it/nba" target="_blank" rel="noopener">sport.sky.it/nba</a>. Con «vs» l\'ordine delle squadre non indica casa/trasferta.</div>';
   $('#p-nba').innerHTML=h;
