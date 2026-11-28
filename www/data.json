@@ -1,0 +1,1008 @@
+{
+ "aggiornato": "2026-11-15",
+ "lba": [
+  {
+   "giornata": 1,
+   "data": "2026-09-26",
+   "ora": null,
+   "avversario": "BC Roma SPQR",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": "109-94",
+   "esito": "V"
+  },
+  {
+   "giornata": 2,
+   "data": "2026-10-03",
+   "ora": null,
+   "avversario": "Dolomiti Energia Trentino",
+   "casa_trasf": "Trasferta",
+   "impianto": "BTS Arena",
+   "risultato": "93-90",
+   "esito": "V"
+  },
+  {
+   "giornata": 3,
+   "data": "2026-10-11",
+   "ora": null,
+   "avversario": "Armani Olimpia Milano",
+   "casa_trasf": "Trasferta",
+   "impianto": "Unipol Forum",
+   "risultato": "77-106",
+   "esito": "P"
+  },
+  {
+   "giornata": 4,
+   "data": "2026-10-18",
+   "ora": null,
+   "avversario": "APU Udine",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": "102-86",
+   "esito": "V"
+  },
+  {
+   "giornata": 5,
+   "data": "2026-10-25",
+   "ora": "18:00",
+   "avversario": "Umana Reyer Venezia",
+   "casa_trasf": "Trasferta",
+   "impianto": "Palasport Taliercio",
+   "risultato": "97-89",
+   "esito": "V"
+  },
+  {
+   "giornata": 6,
+   "data": "2026-10-31",
+   "ora": "20:30",
+   "avversario": "UNA Hotels Reggio Emilia",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": "81-68",
+   "esito": "V"
+  },
+  {
+   "giornata": 7,
+   "data": "2026-11-08",
+   "ora": "17:30",
+   "avversario": "Bertram Derthona Tortona",
+   "casa_trasf": "Trasferta",
+   "impianto": "Nova Arena",
+   "risultato": "76-87",
+   "esito": "P"
+  },
+  {
+   "giornata": 8,
+   "data": "2026-11-15",
+   "ora": "16:00",
+   "avversario": "Longobardi Scafati",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 9,
+   "data": "2026-11-22",
+   "ora": "18:00",
+   "avversario": "Maxima Roma",
+   "casa_trasf": "Trasferta",
+   "impianto": "PalaEur",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 10,
+   "data": "2026-12-07",
+   "ora": "20:00",
+   "avversario": "Virtus Bologna",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 11,
+   "data": "2026-12-13",
+   "ora": "18:00",
+   "avversario": "Pallacanestro Trieste",
+   "casa_trasf": "Trasferta",
+   "impianto": "PalaTrieste",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 12,
+   "data": "2026-12-20",
+   "ora": "18:00",
+   "avversario": "Tezenis Verona",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 13,
+   "data": "2026-12-27",
+   "ora": "18:15",
+   "avversario": "Openjobmetis Varese",
+   "casa_trasf": "Trasferta",
+   "impianto": "Itelyum Arena",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 14,
+   "data": "2027-01-03",
+   "ora": "18:15",
+   "avversario": "Acqua S.Bernardo Cantù",
+   "casa_trasf": "Trasferta",
+   "impianto": "PalaDesio",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 15,
+   "data": "2027-01-10",
+   "ora": "18:15",
+   "avversario": "Napoli Basketball",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 16,
+   "data": "2027-01-17",
+   "ora": "18:15",
+   "avversario": "UNA Hotels Reggio Emilia",
+   "casa_trasf": "Trasferta",
+   "impianto": "PalaBigi",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 17,
+   "data": "2027-01-24",
+   "ora": "18:15",
+   "avversario": "Umana Reyer Venezia",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 18,
+   "data": "2027-01-31",
+   "ora": "18:15",
+   "avversario": "Dolomiti Energia Trentino",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 19,
+   "data": "2027-02-07",
+   "ora": "18:15",
+   "avversario": "Tezenis Verona",
+   "casa_trasf": "Trasferta",
+   "impianto": "Pala MAGIS",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 20,
+   "data": "2027-02-14",
+   "ora": "18:15",
+   "avversario": "Openjobmetis Varese",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 21,
+   "data": "2027-03-07",
+   "ora": "18:15",
+   "avversario": "BC Roma SPQR",
+   "casa_trasf": "Trasferta",
+   "impianto": "Palazzo dello Sport",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 22,
+   "data": "2027-03-14",
+   "ora": "18:15",
+   "avversario": "Acqua S.Bernardo Cantù",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 23,
+   "data": "2027-03-21",
+   "ora": "18:15",
+   "avversario": "Maxima Roma",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 24,
+   "data": "2027-03-27",
+   "ora": "18:15",
+   "avversario": "Napoli Basketball",
+   "casa_trasf": "Trasferta",
+   "impianto": "Alcott Arena",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 25,
+   "data": "2027-04-04",
+   "ora": "18:15",
+   "avversario": "Pallacanestro Trieste",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 26,
+   "data": "2027-04-11",
+   "ora": "18:15",
+   "avversario": "Longobardi Scafati",
+   "casa_trasf": "Trasferta",
+   "impianto": "Beta Ricambi Arena",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 27,
+   "data": "2027-04-18",
+   "ora": "18:15",
+   "avversario": "Bertram Derthona Tortona",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 28,
+   "data": "2027-04-25",
+   "ora": "18:15",
+   "avversario": "Virtus Bologna",
+   "casa_trasf": "Trasferta",
+   "impianto": "Virtus Arena",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 29,
+   "data": "2027-05-02",
+   "ora": "18:15",
+   "avversario": "APU Udine",
+   "casa_trasf": "Trasferta",
+   "impianto": "PalaCarnera",
+   "risultato": null,
+   "esito": null
+  },
+  {
+   "giornata": 30,
+   "data": "2027-05-09",
+   "ora": "18:15",
+   "avversario": "Armani Olimpia Milano",
+   "casa_trasf": "Casa",
+   "impianto": "PalaVerde",
+   "risultato": null,
+   "esito": null
+  }
+ ],
+ "eurolega": [
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 1,
+   "data": "2026-09-25",
+   "ora": "20:45",
+   "avversario": "Partizan",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 2,
+   "data": "2026-09-29",
+   "ora": "20:30",
+   "avversario": "Virtus Bologna",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 3,
+   "data": "2026-10-02",
+   "ora": "20:30",
+   "avversario": "Baskonia",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 4,
+   "data": "2026-10-08",
+   "ora": "20:05",
+   "avversario": "Maccabi",
+   "sede": "Neutro"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 5,
+   "data": "2026-10-13",
+   "ora": "20:30",
+   "avversario": "Real Madrid",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 6,
+   "data": "2026-10-15",
+   "ora": "20:30",
+   "avversario": "Dubai",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 7,
+   "data": "2026-10-22",
+   "ora": "20:30",
+   "avversario": "Barcelona",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 8,
+   "data": "2026-10-27",
+   "ora": "21:15",
+   "avversario": "Panathinaikos",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 9,
+   "data": "2026-10-30",
+   "ora": "21:15",
+   "avversario": "Olympiacos",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 10,
+   "data": "2026-11-05",
+   "ora": "20:30",
+   "avversario": "Valencia",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 11,
+   "data": "2026-11-12",
+   "ora": "20:30",
+   "avversario": "Zalgiris",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 12,
+   "data": "2026-11-17",
+   "ora": "20:30",
+   "avversario": "Stella Rossa",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 13,
+   "data": "2026-11-19",
+   "ora": "20:30",
+   "avversario": "Fenerbahce",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 14,
+   "data": "2026-11-24",
+   "ora": "20:45",
+   "avversario": "ASVEL",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 15,
+   "data": "2026-12-03",
+   "ora": "20:00",
+   "avversario": "Hapoel",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 16,
+   "data": "2026-12-10",
+   "ora": "20:30",
+   "avversario": "Bayern",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 17,
+   "data": "2026-12-16",
+   "ora": "20:00",
+   "avversario": "Besiktas",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 18,
+   "data": "2026-12-18",
+   "ora": "20:30",
+   "avversario": "Efes",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 19,
+   "data": "2026-12-23",
+   "ora": "20:30",
+   "avversario": "Paris",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 20,
+   "data": "2026-12-30",
+   "ora": "20:30",
+   "avversario": "Virtus Bologna",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 21,
+   "data": "2027-01-07",
+   "ora": "20:30",
+   "avversario": "Hapoel",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 22,
+   "data": "2027-01-12",
+   "ora": "20:30",
+   "avversario": "Barcelona",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 23,
+   "data": "2027-01-14",
+   "ora": "20:30",
+   "avversario": "ASVEL",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 24,
+   "data": "2027-01-21",
+   "ora": "20:30",
+   "avversario": "Bayern",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 25,
+   "data": "2027-01-29",
+   "ora": "20:30",
+   "avversario": "Partizan",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 26,
+   "data": "2027-02-03",
+   "ora": "20:45",
+   "avversario": "Valencia",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 27,
+   "data": "2027-02-05",
+   "ora": "20:30",
+   "avversario": "Panathinaikos",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 28,
+   "data": "2027-02-12",
+   "ora": "20:45",
+   "avversario": "Fenerbahce",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 29,
+   "data": "2027-03-05",
+   "ora": "20:30",
+   "avversario": "Efes",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 30,
+   "data": "2027-03-10",
+   "ora": "20:30",
+   "avversario": "Olympiacos",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 31,
+   "data": "2027-03-12",
+   "ora": "20:00",
+   "avversario": "Zalgiris",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 32,
+   "data": "2027-03-19",
+   "ora": "20:00",
+   "avversario": "Dubai",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 33,
+   "data": "2027-03-23",
+   "ora": "20:45",
+   "avversario": "Paris",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 34,
+   "data": "2027-03-26",
+   "ora": "20:30",
+   "avversario": "Maccabi",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 35,
+   "data": "2027-04-01",
+   "ora": "20:30",
+   "avversario": "Besiktas",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 36,
+   "data": "2027-04-06",
+   "ora": "20:45",
+   "avversario": "Real Madrid",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 37,
+   "data": "2027-04-08",
+   "ora": "20:30",
+   "avversario": "Baskonia",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Olimpia Milano",
+   "giornata": 38,
+   "data": "2027-04-15",
+   "ora": "20:00",
+   "avversario": "Stella Rossa",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 1,
+   "data": "2026-09-25",
+   "ora": "20:45",
+   "avversario": "Fenerbahce",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 2,
+   "data": "2026-09-29",
+   "ora": "20:30",
+   "avversario": "Olimpia Milano",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 3,
+   "data": "2026-10-01",
+   "ora": "20:30",
+   "avversario": "Olympiacos",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 4,
+   "data": "2026-10-08",
+   "ora": "20:30",
+   "avversario": "Bayern",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 5,
+   "data": "2026-10-14",
+   "ora": "20:45",
+   "avversario": "Paris",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 6,
+   "data": "2026-10-16",
+   "ora": "20:30",
+   "avversario": "Baskonia",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 7,
+   "data": "2026-10-21",
+   "ora": "20:00",
+   "avversario": "Hapoel",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 8,
+   "data": "2026-10-28",
+   "ora": "20:30",
+   "avversario": "Zalgiris",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 9,
+   "data": "2026-10-30",
+   "ora": "20:30",
+   "avversario": "Besiktas",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 10,
+   "data": "2026-11-06",
+   "ora": "20:30",
+   "avversario": "Dubai",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 11,
+   "data": "2026-11-13",
+   "ora": "20:30",
+   "avversario": "Efes",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 12,
+   "data": "2026-11-17",
+   "ora": "21:00",
+   "avversario": "Panathinaikos",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 13,
+   "data": "2026-11-19",
+   "ora": "21:00",
+   "avversario": "Valencia",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 14,
+   "data": "2026-11-24",
+   "ora": "19:00",
+   "avversario": "Stella Rossa",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 15,
+   "data": "2026-12-04",
+   "ora": "20:30",
+   "avversario": "Partizan",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 16,
+   "data": "2026-12-11",
+   "ora": "20:30",
+   "avversario": "Maccabi",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 17,
+   "data": "2026-12-15",
+   "ora": "20:30",
+   "avversario": "ASVEL",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 18,
+   "data": "2026-12-18",
+   "ora": "20:45",
+   "avversario": "Barcelona",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 19,
+   "data": "2026-12-22",
+   "ora": "20:30",
+   "avversario": "Real Madrid",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 20,
+   "data": "2026-12-30",
+   "ora": "20:30",
+   "avversario": "Olimpia Milano",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 21,
+   "data": "2027-01-08",
+   "ora": "20:30",
+   "avversario": "Baskonia",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 22,
+   "data": "2027-01-12",
+   "ora": "20:30",
+   "avversario": "Efes",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 23,
+   "data": "2027-01-15",
+   "ora": "20:30",
+   "avversario": "Barcelona",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 24,
+   "data": "2027-01-22",
+   "ora": "20:00",
+   "avversario": "Zalgiris",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 25,
+   "data": "2027-01-28",
+   "ora": "20:30",
+   "avversario": "Paris",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 26,
+   "data": "2027-02-02",
+   "ora": "20:05",
+   "avversario": "Maccabi",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 27,
+   "data": "2027-02-04",
+   "ora": "20:00",
+   "avversario": "Dubai",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 28,
+   "data": "2027-02-11",
+   "ora": "20:30",
+   "avversario": "Bayern",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 29,
+   "data": "2027-03-04",
+   "ora": "20:30",
+   "avversario": "Hapoel",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 30,
+   "data": "2027-03-09",
+   "ora": "20:30",
+   "avversario": "Fenerbahce",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 31,
+   "data": "2027-03-11",
+   "ora": "20:45",
+   "avversario": "Real Madrid",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 32,
+   "data": "2027-03-19",
+   "ora": "20:00",
+   "avversario": "ASVEL",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 33,
+   "data": "2027-03-23",
+   "ora": "20:45",
+   "avversario": "Partizan",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 34,
+   "data": "2027-03-26",
+   "ora": "21:15",
+   "avversario": "Olympiacos",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 35,
+   "data": "2027-03-31",
+   "ora": "20:30",
+   "avversario": "Stella Rossa",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 36,
+   "data": "2027-04-06",
+   "ora": "20:30",
+   "avversario": "Valencia",
+   "sede": "Casa"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 37,
+   "data": "2027-04-08",
+   "ora": "21:15",
+   "avversario": "Panathinaikos",
+   "sede": "Trasferta"
+  },
+  {
+   "squadra": "Virtus Bologna",
+   "giornata": 38,
+   "data": "2027-04-16",
+   "ora": "20:00",
+   "avversario": "Besiktas",
+   "sede": "Trasferta"
+  }
+ ],
+ "nba": [
+  {
+   "data": "2026-11-22",
+   "ora": "21:30",
+   "ospite": "Detroit Pistons",
+   "casa": "Atlanta Hawks",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2026-12-13",
+   "ora": "21:30",
+   "ospite": "Toronto Raptors",
+   "casa": "Oklahoma City Thunder",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2026-12-27",
+   "ora": "21:30",
+   "ospite": "Oklahoma City Thunder",
+   "casa": "Houston Rockets",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-01-10",
+   "ora": "21:00",
+   "ospite": "San Antonio Spurs",
+   "casa": "Atlanta Hawks",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-01-24",
+   "ora": "21:30",
+   "ospite": "Portland Trail Blazers",
+   "casa": "San Antonio Spurs",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-01-30",
+   "ora": "18:30",
+   "ospite": "Philadelphia 76ers",
+   "casa": "Miami Heat",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-02-28",
+   "ora": "19:00",
+   "ospite": "Denver Nuggets",
+   "casa": "San Antonio Spurs",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-03-07",
+   "ora": "19:00",
+   "ospite": "Philadelphia 76ers",
+   "casa": "Boston Celtics",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-03-14",
+   "ora": "17:00",
+   "ospite": "Boston Celtics",
+   "casa": "New York Knicks",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-03-14",
+   "ora": "19:30",
+   "ospite": "San Antonio Spurs",
+   "casa": "Oklahoma City Thunder",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-03-20",
+   "ora": "18:00",
+   "ospite": "Washington Wizards",
+   "casa": "New York Knicks",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-03-28",
+   "ora": "21:00",
+   "ospite": "Los Angeles Lakers",
+   "casa": "Houston Rockets",
+   "canale": "Prime Video"
+  },
+  {
+   "data": "2027-04-04",
+   "ora": "19:00",
+   "ospite": "Atlanta Hawks",
+   "casa": "Philadelphia 76ers",
+   "canale": "Prime Video"
+  }
+ ]
+}

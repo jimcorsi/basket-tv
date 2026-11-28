@@ -1,0 +1,128 @@
+<title>Basket TV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#0b1b33">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* Layout: tab in alto, lista partite mobile-first raggruppate per giorno */
+:root{--bg:#f3f5f9;--panel:#fff;--fg:#0e1a2b;--mute:#5d6b80;--line:#dde3ec;--tvb:#1450c8;--el:#d9591c;--nba:#6a3fb8;--win:#14803c;--loss:#c42b2b;--chip:#e8edf6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1424;--panel:#13203a;--fg:#eaf0fa;--mute:#93a3bd;--line:#223452;--tvb:#6ea0ff;--el:#ff9460;--nba:#b79bff;--win:#4cc27a;--loss:#ff7a7a;--chip:#1b2c4b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1424;--panel:#13203a;--fg:#eaf0fa;--mute:#93a3bd;--line:#223452;--tvb:#6ea0ff;--el:#ff9460;--nba:#b79bff;--win:#4cc27a;--loss:#ff7a7a;--chip:#1b2c4b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-block:8px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:34rem;margin-inline:auto}
+h1{font-size:1.35rem;margin:8px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:.8rem;margin-bottom:10px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0 10px;z-index:5}
+.tabs button{flex:1;font:inherit;font-weight:600;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--mute);min-width:0}
+.tabs button[aria-selected=true]{color:#fff;border-color:transparent}
+#tab-tv[aria-selected=true]{background:var(--tvb)}#tab-el[aria-selected=true]{background:var(--el)}#tab-nba[aria-selected=true]{background:var(--nba)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.hero .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.hero .m{font-size:1.45rem;font-weight:700;line-height:1.15;margin:6px 0;text-wrap:balance}
+.hero .cd{display:inline-block;margin-top:8px;font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:99px;background:var(--chip)}
+.tv .hero .cd{color:var(--tvb)}.el .hero .cd{color:var(--el)}.nba .hero .cd{color:var(--nba)}
+.day{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:18px 0 6px}
+.g{display:grid;grid-template-columns:3.4rem 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;min-width:0}
+.g .t{font-weight:700;font-variant-numeric:tabular-nums}
+.g .n{min-width:0;overflow-wrap:anywhere}.g .n b{font-weight:600}.g .n small{display:block;color:var(--mute);font-size:.78rem}
+.g .r{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.W{color:var(--win)}.L{color:var(--loss)}
+.badge{font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--chip);color:var(--mute);white-space:nowrap}
+.chips{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--mute)}
+.chips button[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+details{margin-top:18px}summary{cursor:pointer;color:var(--mute);font-size:.85rem;padding:6px 0}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--mute);font-size:.82rem;margin-top:14px}
+.note a{color:inherit}
+.foot{margin-top:24px;color:var(--mute);font-size:.75rem}
+.pane[hidden]{display:none!important}
+</style>
+<div class="wrap">
+<h1>Basket TV</h1>
+<div class="sub" id="sub"></div>
+<div class="tabs" role="tablist">
+<button id="tab-tv" role="tab" aria-selected="true">Treviso</button>
+<button id="tab-el" role="tab" aria-selected="false">Eurolega</button>
+<button id="tab-nba" role="tab" aria-selected="false">NBA</button>
+</div>
+<section class="pane tv" id="p-tv"></section>
+<section class="pane el" id="p-el" hidden></section>
+<section class="pane nba" id="p-nba" hidden></section>
+<p class="foot" id="foot"></p>
+</div>
+<script>
+const DATA_INLINE=null; /* sostituito solo nella versione pubblicata come pagina */
+const $=(s)=>document.querySelector(s);
+const todayStr=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date());
+const nowHM=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'}).format(new Date());
+const dayNum=(s)=>Math.round(Date.parse(s+'T00:00:00Z')/864e5);
+const diff=(s)=>dayNum(s)-dayNum(todayStr);
+const GG=['dom','lun','mar','mer','gio','ven','sab'],MM=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const wd=(s)=>new Date(s+'T00:00:00Z').getUTCDay();
+const fd=(s)=>{const d=new Date(s+'T00:00:00Z');return GG[d.getUTCDay()]+' '+d.getUTCDate()+' '+MM[d.getUTCMonth()]};
+const cd=(s)=>{const n=diff(s);return n===0?'Oggi':n===1?'Domani':n<0?'Passata':'Tra '+n+' giorni'};
+const esc=(t)=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short=(n)=>n.replace('Olimpia Milano','Milano').replace('Armani ','').replace('Nutribullet ','');
+const isNow=(r)=>diff(r.data)===0&&(!r.ora||r.ora<=nowHM);
+let D=null,flt='all',nbaAll=false;
+function hero(k,match,sub,r){return '<div class="hero"><div class="k">'+k+'</div><div class="m">'+match+'</div><div>'+sub+'</div><span class="cd">'+cd(r.data)+' · '+fd(r.data)+(r.ora?' '+r.ora:'')+'</span></div>'}
+function groupDays(rows,render){let out='',last='';rows.forEach(r=>{if(r.data!==last){last=r.data;out+='<div class="day">'+fd(r.data)+' · '+cd(r.data)+'</div>'}out+=render(r)});return out}
+function tvMatch(r){return r.casa_trasf==='Casa'?'Treviso – '+short(r.avversario):short(r.avversario)+' – Treviso'}
+function tvRow(r){return '<div class="g"><span class="t">'+(r.ora||'—')+'</span><span class="n"><b>'+esc(tvMatch(r))+'</b><small>G'+r.giornata+' · '+esc(r.impianto)+'</small></span><span class="r">'+(r.risultato?'<span class="'+(r.esito==='V'?'W':'L')+'">'+r.esito+' '+r.risultato+'</span>':(diff(r.data)<0||isNow(r)?'<span class="badge">risultato n.d.</span>':''))+'</span></div>'}
+function drawTv(){
+  const up=D.lba.filter(r=>diff(r.data)>0||(diff(r.data)===0&&!r.risultato&&!isNow(r))), past=D.lba.filter(r=>!up.includes(r)).reverse();
+  let h='';
+  if(up[0]){h+=hero('Prossima partita LBA',esc(tvMatch(up[0])),esc(up[0].impianto)+' · giornata '+up[0].giornata,up[0])}
+  h+='<div class="day" style="margin-top:0">Calendario</div>'+groupDays(up.slice(1,13),tvRow);
+  if(up.length>13)h+='<details><summary>Altre '+(up.length-13)+' partite</summary>'+groupDays(up.slice(13),tvRow)+'</details>';
+  h+='<details><summary>Già giocate ('+past.length+')</summary>'+past.map(tvRow).join('')+'</details>';
+  $('#p-tv').innerHTML=h;
+}
+function elList(){
+  const seen={},rows=[];
+  D.eurolega.filter(r=>diff(r.data)>=0).forEach(r=>{
+    const derby=(r.avversario==='Virtus Bologna'||r.avversario==='Olimpia Milano');
+    if(derby){if(seen[r.data])return;seen[r.data]=1;const mil=r.squadra==='Olimpia Milano',casa=r.sede==='Casa';
+      rows.push({...r,derby:true,match:(mil===casa?'Milano – Virtus':'Virtus – Milano'),tags:['m','v']});return}
+    const t=r.squadra==='Olimpia Milano'?'Milano':'Virtus',a=short(r.avversario);
+    rows.push({...r,match:r.sede==='Casa'?t+' – '+a:r.sede==='Trasferta'?a+' – '+t:t+' vs '+a+' (neutro)',tags:[r.squadra==='Olimpia Milano'?'m':'v']});
+  });
+  rows.sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));
+  return rows.filter(r=>flt==='all'||r.tags.includes(flt));
+}
+function elRow(r){const b=r.tags.map(t=>'<span class="badge">'+(t==='m'?'MIL':'VIR')+'</span>').join(' ');
+  return '<div class="g"><span class="t">'+r.ora+'</span><span class="n"><b>'+esc(r.match)+'</b><small>Eurolega · giornata '+r.giornata+(r.derby?' · derby italiano':'')+'</small></span><span>'+b+'</span></div>'}
+function drawEl(){
+  const rows=elList();
+  let h='<div class="chips">'+[['all','Tutte'],['m','Milano'],['v','Virtus']].map(([k,l])=>'<button data-f="'+k+'" aria-selected="'+(flt===k)+'">'+l+'</button>').join('')+'</div>';
+  if(rows[0])h+=hero('Prossima Eurolega italiana',esc(rows[0].match),'Giornata '+rows[0].giornata+(rows[0].derby?' · derby':''),rows[0]);
+  h+=groupDays(rows.slice(1,16),elRow);
+  if(rows.length>16)h+='<details><summary>Altre '+(rows.length-16)+' partite</summary>'+groupDays(rows.slice(16),elRow)+'</details>';
+  $('#p-el').innerHTML=h;
+  $('#p-el').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;drawEl()});
+}
+function nbaRow(r){const w=[0,6].includes(wd(r.data));return '<div class="g"><span class="t">'+r.ora+'</span><span class="n"><b>'+esc(r.ospite)+' @ '+esc(r.casa)+'</b><small>'+esc(r.canale)+(w?' · weekend':'')+'</small></span><span><span class="badge">Prime</span></span></div>'}
+function drawNba(){
+  let rows=D.nba.filter(r=>diff(r.data)>=0).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));
+  const we=rows.filter(r=>[0,6].includes(wd(r.data)));
+  const show=nbaAll?rows:we;
+  let h='<div class="chips"><button data-n="we" aria-selected="'+(!nbaAll)+'">Solo weekend</button><button data-n="all" aria-selected="'+nbaAll+'">Tutte</button></div>';
+  if(show[0])h+=hero('Prossima NBA su Prime Video',esc(show[0].ospite)+' @ '+esc(show[0].casa),'Prima serata italiana',show[0]);
+  h+=groupDays(show.slice(1),nbaRow);
+  h+='<div class="note">Elenco parziale: 17 delle 26 partite in prima serata annunciate da Prime Video (altre da annunciare). Le partite NBA su Sky Sport Basket / NOW non hanno un elenco completo disponibile: controlla <a href="https://sport.sky.it/nba" target="_blank" rel="noopener">sport.sky.it/nba</a>.</div>';
+  $('#p-nba').innerHTML=h;
+  $('#p-nba').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{nbaAll=b.dataset.n==='all';drawNba()});
+}
+function tab(p){['tv','el','nba'].forEach(i=>{$('#p-'+i).hidden=i!==p;$('#tab-'+i).setAttribute('aria-selected',i===p)});try{localStorage.setItem('tab',p)}catch(e){}}
+['tv','el','nba'].forEach(i=>$('#tab-'+i).onclick=()=>tab(i));
+function start(data){
+  D=data;$('#sub').textContent='Oggi '+fd(todayStr)+' · dati aggiornati al '+D.aggiornato.split('-').reverse().join('/');
+  $('#foot').textContent='Orari italiani. LBA: trevisobasket.it (orari dopo la 12ª giornata provvisori). Eurolega: OA Sport, calendario Milano e Virtus. NBA: Prime Video Italia (sportando.basketball, 23/10/2026). Risultati Eurolega recenti non inclusi.';
+  drawTv();drawEl();drawNba();
+  try{const p=localStorage.getItem('tab');if(['tv','el','nba'].includes(p))tab(p)}catch(e){}
+}
+if(DATA_INLINE)start(DATA_INLINE);
+else fetch('data.json').then(r=>r.json()).then(start).catch(()=>{$('#p-tv').textContent='Dati non disponibili. Riapri con connessione.'});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>

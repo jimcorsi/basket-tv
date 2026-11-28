@@ -1,0 +1,11 @@
+{
+  "name": "basket-tv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prossime partite TVB, Eurolega italiane e NBA su Prime Video",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
