@@ -1,0 +1,39 @@
+{
+  "slots": ["06:30", "18:30"],
+  "proxy": "",
+  "sources": [
+    {
+      "id": "tvb-ics",
+      "nome": "Calendario Treviso (Google Calendar del club)",
+      "type": "ics",
+      "target": "lba",
+      "team": "treviso",
+      "url": "https://calendar.google.com/calendar/ical/5a62dc6b967c83e5082980c0369d0d7e00e2085e6d10695ebb0eb5f3d8079509%40group.calendar.google.com/public/basic.ics",
+      "enabled": true
+    },
+    {
+      "id": "eurolega",
+      "nome": "Eurolega Milano e Virtus",
+      "type": "json",
+      "target": "eurolega",
+      "url": "",
+      "path": "",
+      "map": {},
+      "const": {},
+      "enabled": false,
+      "nota": "nessun feed pubblico verificato: inserire URL e mappatura campi"
+    },
+    {
+      "id": "nba-prime",
+      "nome": "NBA su Prime Video (Italia)",
+      "type": "json",
+      "target": "nba",
+      "url": "",
+      "path": "",
+      "map": {},
+      "const": {"canale": "Prime Video"},
+      "enabled": false,
+      "nota": "nessun feed pubblico verificato: inserire URL e mappatura campi"
+    }
+  ]
+}

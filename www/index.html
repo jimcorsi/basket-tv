@@ -38,10 +38,17 @@ details{margin-top:18px}summary{cursor:pointer;color:var(--mute);font-size:.85re
 .note a{color:inherit}
 .foot{margin-top:24px;color:var(--mute);font-size:.75rem}
 .pane[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#btn-ref{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+#btn-ref[disabled]{opacity:.55}
+.src{margin:0 0 6px}.src summary{font-size:.78rem;padding:2px 0}
+.src .row{font-size:.78rem;color:var(--mute);padding:3px 0;overflow-wrap:anywhere}
+.src .ok{color:var(--win)}.src .ko{color:var(--loss)}
 </style>
 <div class="wrap">
-<h1>Basket TV</h1>
+<div class="top"><h1>Basket TV</h1><button id="btn-ref" type="button">Aggiorna</button></div>
 <div class="sub" id="sub"></div>
+<details class="src" id="src-box"><summary id="src-sum">Fonti</summary><div id="src-list"></div></details>
 <div class="tabs" role="tablist">
 <button id="tab-tv" role="tab" aria-selected="true">Treviso</button>
 <button id="tab-el" role="tab" aria-selected="false">Eurolega</button>
@@ -117,13 +124,75 @@ function drawNba(){
 }
 function tab(p){['tv','el','nba'].forEach(i=>{$('#p-'+i).hidden=i!==p;$('#tab-'+i).setAttribute('aria-selected',i===p)});try{localStorage.setItem('tab',p)}catch(e){}}
 ['tv','el','nba'].forEach(i=>$('#tab-'+i).onclick=()=>tab(i));
-function start(data){
-  D=data;$('#sub').textContent='Oggi '+fd(todayStr)+' · dati aggiornati al '+D.aggiornato.split('-').reverse().join('/');
-  $('#foot').textContent='Orari italiani. LBA: trevisobasket.it (orari dopo la 12ª giornata provvisori). Eurolega: OA Sport, calendario Milano e Virtus. NBA: Prime Video Italia (sportando.basketball, 23/10/2026). Risultati Eurolega recenti non inclusi.';
-  drawTv();drawEl();drawNba();
-  try{const p=localStorage.getItem('tab');if(['tv','el','nba'].includes(p))tab(p)}catch(e){}
-}
-if(DATA_INLINE)start(DATA_INLINE);
-else fetch('data.json').then(r=>r.json()).then(start).catch(()=>{$('#p-tv').textContent='Dati non disponibili. Riapri con connessione.'});
+/* ---------- Aggiornamento da siti configurati (www/sources.json) ---------- */
+let BASE=null,CFG={slots:['06:30','18:30'],proxy:'',sources:[]},REPORT={},refreshing=false;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function romeParts(d){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);return p}
+function slotKey(){const p=romeParts(new Date()),hm=p.hour+':'+p.minute,sl=[...CFG.slots].sort();let idx=sl.filter(s=>s<=hm).length,day=p.year+'-'+p.month+'-'+p.day;
+  if(idx===0){day=new Date((dayNum(day)-1)*864e5).toISOString().slice(0,10);idx=sl.length}return day+'#'+idx}
+function unesc(s){return s.replace(/\\n/gi,'\n').replace(/\\([,;\\])/g,'$1')}
+function icsDate(val){const m=val.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);if(!m)return null;
+  if(!m[4])return{data:m[1]+'-'+m[2]+'-'+m[3],ora:null};
+  if(m[7]){const p=romeParts(new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])));return{data:p.year+'-'+p.month+'-'+p.day,ora:p.hour+':'+p.minute}}
+  return{data:m[1]+'-'+m[2]+'-'+m[3],ora:m[4]+':'+m[5]}}
+function parseICS(txt){const lines=txt.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'').split('\n'),ev=[];let cur=null;
+  for(const l of lines){if(l==='BEGIN:VEVENT'){cur={};continue}if(l==='END:VEVENT'){if(cur)ev.push(cur);cur=null;continue}
+    if(!cur)continue;const i=l.indexOf(':');if(i<0)continue;const name=l.slice(0,i).split(';')[0].toUpperCase(),val=l.slice(i+1);
+    if(name==='DTSTART'){const d=icsDate(val);if(d)Object.assign(cur,d)}
+    else if(name==='SUMMARY')cur.summary=unesc(val);else if(name==='LOCATION')cur.location=unesc(val);
+    else if(name==='DESCRIPTION')cur.description=unesc(val);else if(name==='STATUS')cur.status=val}
+  return ev.filter(e=>e.data&&e.summary&&e.status!=='CANCELLED')}
+const STOP=new Set(['basket','basketball','pallacanestro','nutribullet','treviso','serie','lba','the','and']);
+const toks=(s)=>(s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').match(/[a-z0-9]{3,}/g)||[]).filter(x=>!STOP.has(x));
+function applyIcs(d,events,src){const team=(src.team||'treviso').toLowerCase(),rep={eventi:events.length,abbinati:0,modificati:0};
+  for(const e of events){if(!e.summary.toLowerCase().includes(team)&&!/\btvb\b/i.test(e.summary))continue;
+    const parts=e.summary.split(/\s+(?:-|–|—|vs\.?|v|@|contro)\s+|\s*\|\s*/i).map(s=>s.trim()).filter(Boolean);if(parts.length<2)continue;
+    const tIdx=parts.findIndex(s=>s.toLowerCase().includes(team)||/\btvb\b/i.test(s)),oIdx=tIdx===0?1:0,ot=new Set(toks(parts[oIdx]));if(!ot.size)continue;
+    let best=null,bs=0,bd=1e9;
+    for(const r of d.lba){const sc=toks(r.avversario).filter(x=>ot.has(x)).length;if(!sc)continue;const dd=Math.abs(dayNum(r.data)-dayNum(e.data));
+      if(dd>21)continue;if(sc>bs||(sc===bs&&dd<bd)){best=r;bs=sc;bd=dd}}
+    if(!best)continue;rep.abbinati++;let ch=false;
+    if(!best.risultato){if(e.data!==best.data){best.data=e.data;ch=true}if(e.ora&&e.ora!==best.ora){best.ora=e.ora;ch=true}
+      if(e.location){const loc=e.location.split(',')[0].trim();if(loc&&loc!==best.impianto){best.impianto=loc;ch=true}}
+      const m=(e.summary+' '+(e.description||'')).match(/(\d{2,3})\s*[-–]\s*(\d{2,3})/);
+      if(m&&diff(e.data)<0){const a=+m[1],b=+m[2],tv=tIdx===0?a:b,av=tIdx===0?b:a;best.risultato=tv+'-'+av;best.esito=tv>av?'V':'P';ch=true}}
+    if(ch)rep.modificati++}
+  return rep}
+function dig(o,path){return path?path.split('.').reduce((a,k)=>a==null?a:a[k],o):o}
+function applyJson(d,json,src){const arr=dig(json,src.path||''),rep={eventi:Array.isArray(arr)?arr.length:0,abbinati:0,modificati:0};
+  if(!Array.isArray(arr)||!arr.length)return rep;
+  const rows=arr.map(x=>{const r=Object.assign({},src.const||{});for(const k in (src.map||{}))r[k]=dig(x,src.map[k]);return r}).filter(r=>r.data);
+  if(rows.length){d[src.target]=rows;rep.abbinati=rows.length;rep.modificati=rows.length}return rep}
+function rebuild(){D=JSON.parse(JSON.stringify(BASE));REPORT={};
+  for(const s of CFG.sources){if(!s.enabled||!s.url)continue;const txt=LS.get('txt_'+s.id);if(!txt)continue;
+    try{REPORT[s.id]=s.type==='json'?applyJson(D,JSON.parse(txt),s):applyIcs(D,parseICS(txt),s)}catch(e){REPORT[s.id]={err:String(e.message||e)}}}
+  drawTv();drawEl();drawNba();drawSrc()}
+function fmtTs(ts){if(!ts)return 'mai';const p=romeParts(new Date(ts));return p.day+'/'+p.month+' '+p.hour+':'+p.minute}
+function drawSrc(){const st=LS.get('st')||{src:{}};let ok=0,tot=0,h='';
+  CFG.sources.forEach(s=>{if(!s.enabled||!s.url){h+='<div class="row"><b>'+esc(s.nome||s.id)+'</b>: non attiva'+(s.nota?' ('+esc(s.nota)+')':'')+'</div>';return}
+    tot++;const x=st.src[s.id],r=REPORT[s.id];if(x&&x.ok)ok++;
+    h+='<div class="row"><b>'+esc(s.nome||s.id)+'</b>: '+(x?(x.ok?'<span class="ok">ok</span> '+fmtTs(x.ts):'<span class="ko">errore</span> '+fmtTs(x.ts)+' · '+esc(x.err||'')):'mai aggiornata')+(r&&!r.err?' · '+r.eventi+' eventi, '+r.modificati+' modifiche':'')+(r&&r.err?' · '+esc(r.err):'')+'</div>'});
+  $('#src-list').innerHTML=h||'<div class="row">Nessuna fonte configurata.</div>';
+  $('#src-sum').textContent='Fonti'+(tot?' · '+ok+'/'+tot+' ok':'')+(st.slot&&st.ts?' · aggiornato '+fmtTs(st.ts):'')}
+async function fetchText(src){const url=CFG.proxy?CFG.proxy.replace('{url}',encodeURIComponent(src.url)):src.url;
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+  try{const r=await fetch(url,{cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(to)}}
+async function refresh(){if(refreshing||!BASE)return;refreshing=true;const b=$('#btn-ref');b.disabled=true;b.textContent='Aggiornamento…';
+  const st=LS.get('st')||{src:{}};st.src=st.src||{};let allOk=true,n=0;
+  for(const s of CFG.sources){if(!s.enabled||!s.url)continue;n++;
+    try{const txt=await fetchText(s);LS.set('txt_'+s.id,txt);st.src[s.id]={ok:true,ts:Date.now()}}
+    catch(e){allOk=false;st.src[s.id]={ok:false,ts:Date.now(),err:e.name==='AbortError'?'timeout':'rete/CORS non disponibile'}}}
+  st.lastTry=Date.now();if(n&&allOk){st.slot=slotKey();st.ts=Date.now()}LS.set('st',st);
+  refreshing=false;b.disabled=false;b.textContent='Aggiorna';rebuild()}
+function maybeAuto(){const st=LS.get('st')||{};if(!CFG.sources.some(s=>s.enabled&&s.url))return;
+  if(st.slot!==slotKey()&&Date.now()-(st.lastTry||0)>15*60e3)refresh()}
+function start(data,cfg){BASE=data;if(cfg)CFG=Object.assign(CFG,cfg);
+  $('#sub').textContent='Oggi '+fd(todayStr)+' · dati base del '+BASE.aggiornato.split('-').reverse().join('/');
+  $('#foot').textContent='Orari italiani. Fonti: calendario TVB (Google Calendar del club), calendari Eurolega (OA Sport) e NBA Prime Video (sportando.basketball) inseriti a mano nel file dati. Risultati Eurolega recenti non inclusi.';
+  rebuild();$('#btn-ref').onclick=()=>refresh();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeAuto()});maybeAuto();
+  try{const p=localStorage.getItem('tab');if(['tv','el','nba'].includes(p))tab(p)}catch(e){}}
+if(DATA_INLINE)start(DATA_INLINE,null);
+else Promise.all([fetch('data.json').then(r=>r.json()),fetch('sources.json').then(r=>r.json()).catch(()=>null)]).then(([d,c])=>start(d,c)).catch(()=>{$('#p-tv').textContent='Dati non disponibili. Riapri con connessione.'});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
