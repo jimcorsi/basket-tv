@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-15",
+ "aggiornato": "2026-11-28",
  "lba": [
   {
    "giornata": 1,
@@ -928,11 +928,59 @@
    "canale": "Prime Video"
   },
   {
+   "data": "2026-12-19",
+   "ora": "01:00",
+   "ospite": "LA Clippers",
+   "casa": "Miami Heat",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2026-12-24",
+   "ora": "01:30",
+   "ospite": "Houston Rockets",
+   "casa": "Philadelphia 76ers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2026-12-24",
+   "ora": "04:00",
+   "ospite": "Denver Nuggets",
+   "casa": "Los Angeles Lakers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
    "data": "2026-12-27",
    "ora": "21:30",
    "ospite": "Oklahoma City Thunder",
    "casa": "Houston Rockets",
    "canale": "Prime Video"
+  },
+  {
+   "data": "2026-12-31",
+   "ora": "22:00",
+   "ospite": "Denver Nuggets",
+   "casa": "Minnesota Timberwolves",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-01-08",
+   "ora": "01:30",
+   "ospite": "Minnesota Timberwolves",
+   "casa": "Toronto Raptors",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-01-08",
+   "ora": "04:00",
+   "ospite": "Boston Celtics",
+   "casa": "Los Angeles Lakers",
+   "canale": "Prime Video",
+   "sep": "vs"
   },
   {
    "data": "2027-01-10",
@@ -942,11 +990,59 @@
    "canale": "Prime Video"
   },
   {
+   "data": "2027-01-14",
+   "ora": "20:00",
+   "ospite": "New Orleans Pelicans",
+   "casa": "San Antonio Spurs",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-01-17",
+   "ora": "16:30",
+   "ospite": "San Antonio Spurs",
+   "casa": "New Orleans Pelicans",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-01-22",
+   "ora": "01:30",
+   "ospite": "Philadelphia 76ers",
+   "casa": "Boston Celtics",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-01-22",
+   "ora": "04:00",
+   "ospite": "Los Angeles Lakers",
+   "casa": "Golden State Warriors",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
    "data": "2027-01-24",
    "ora": "21:30",
    "ospite": "Portland Trail Blazers",
    "casa": "San Antonio Spurs",
    "canale": "Prime Video"
+  },
+  {
+   "data": "2027-01-29",
+   "ora": "01:00",
+   "ospite": "Atlanta Hawks",
+   "casa": "New York Knicks",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-01-29",
+   "ora": "03:30",
+   "ospite": "Miami Heat",
+   "casa": "Milwaukee Bucks",
+   "canale": "Prime Video",
+   "sep": "vs"
   },
   {
    "data": "2027-01-30",
@@ -956,6 +1052,142 @@
    "canale": "Prime Video"
   },
   {
+   "data": "2027-02-05",
+   "ora": "01:30",
+   "ospite": "Boston Celtics",
+   "casa": "Charlotte Hornets",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-05",
+   "ora": "04:00",
+   "ospite": "Dallas Mavericks",
+   "casa": "Denver Nuggets",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-06",
+   "ora": "01:00",
+   "ospite": "Detroit Pistons",
+   "casa": "Philadelphia 76ers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-06",
+   "ora": "03:30",
+   "ospite": "Indiana Pacers",
+   "casa": "Oklahoma City Thunder",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-06",
+   "ora": "21:00",
+   "ospite": "Miami Heat",
+   "casa": "Minnesota Timberwolves",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-06",
+   "ora": "23:30",
+   "ospite": "Portland Trail Blazers",
+   "casa": "Memphis Grizzlies",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-12",
+   "ora": "01:00",
+   "ospite": "New York Knicks",
+   "casa": "Philadelphia 76ers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-12",
+   "ora": "03:30",
+   "ospite": "San Antonio Spurs",
+   "casa": "Oklahoma City Thunder",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-13",
+   "ora": "02:00",
+   "ospite": "Minnesota Timberwolves",
+   "casa": "Boston Celtics",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-13",
+   "ora": "21:00",
+   "ospite": "Dallas Mavericks",
+   "casa": "Charlotte Hornets",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-13",
+   "ora": "23:30",
+   "ospite": "Philadelphia 76ers",
+   "casa": "Oklahoma City Thunder",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-19",
+   "ora": "01:30",
+   "ospite": "San Antonio Spurs",
+   "casa": "Minnesota Timberwolves",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-19",
+   "ora": "04:00",
+   "ospite": "Houston Rockets",
+   "casa": "Los Angeles Lakers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-26",
+   "ora": "01:30",
+   "ospite": "Oklahoma City Thunder",
+   "casa": "New York Knicks",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-26",
+   "ora": "04:00",
+   "ospite": "Dallas Mavericks",
+   "casa": "Golden State Warriors",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-27",
+   "ora": "21:00",
+   "ospite": "Washington Wizards",
+   "casa": "Utah Jazz",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-02-27",
+   "ora": "23:30",
+   "ospite": "Oklahoma City Thunder",
+   "casa": "Detroit Pistons",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
    "data": "2027-02-28",
    "ora": "19:00",
    "ospite": "Denver Nuggets",
@@ -963,11 +1195,91 @@
    "canale": "Prime Video"
   },
   {
+   "data": "2027-03-05",
+   "ora": "01:00",
+   "ospite": "Los Angeles Lakers",
+   "casa": "Philadelphia 76ers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-03-05",
+   "ora": "03:30",
+   "ospite": "New York Knicks",
+   "casa": "Dallas Mavericks",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-03-06",
+   "ora": "21:00",
+   "ospite": "Indiana Pacers",
+   "casa": "Miami Heat",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-03-06",
+   "ora": "23:30",
+   "ospite": "Atlanta Hawks",
+   "casa": "Cleveland Cavaliers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
    "data": "2027-03-07",
    "ora": "19:00",
    "ospite": "Philadelphia 76ers",
    "casa": "Boston Celtics",
    "canale": "Prime Video"
+  },
+  {
+   "data": "2027-03-12",
+   "ora": "01:30",
+   "ospite": "Philadelphia 76ers",
+   "casa": "San Antonio Spurs",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-03-12",
+   "ora": "04:00",
+   "ospite": "New York Knicks",
+   "casa": "Los Angeles Lakers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-03-13",
+   "ora": "01:30",
+   "ospite": "Oklahoma City Thunder",
+   "casa": "Boston Celtics",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-03-13",
+   "ora": "04:00",
+   "ospite": "Golden State Warriors",
+   "casa": "Denver Nuggets",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-03-13",
+   "ora": "21:00",
+   "ospite": "Orlando Magic",
+   "casa": "Atlanta Hawks",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-03-13",
+   "ora": "23:30",
+   "ospite": "Indiana Pacers",
+   "casa": "Houston Rockets",
+   "canale": "Prime Video",
+   "sep": "vs"
   },
   {
    "data": "2027-03-14",
@@ -991,6 +1303,14 @@
    "canale": "Prime Video"
   },
   {
+   "data": "2027-03-27",
+   "ora": "20:00",
+   "ospite": "San Antonio Spurs",
+   "casa": "Detroit Pistons",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
    "data": "2027-03-28",
    "ora": "21:00",
    "ospite": "Los Angeles Lakers",
@@ -998,11 +1318,75 @@
    "canale": "Prime Video"
   },
   {
+   "data": "2027-04-02",
+   "ora": "01:00",
+   "ospite": "Boston Celtics",
+   "casa": "Cleveland Cavaliers",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-04-02",
+   "ora": "03:30",
+   "ospite": "Los Angeles Lakers",
+   "casa": "Oklahoma City Thunder",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-04-03",
+   "ora": "01:30",
+   "ospite": "Golden State Warriors",
+   "casa": "Minnesota Timberwolves",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-04-03",
+   "ora": "04:00",
+   "ospite": "Denver Nuggets",
+   "casa": "Phoenix Suns",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
    "data": "2027-04-04",
    "ora": "19:00",
    "ospite": "Atlanta Hawks",
    "casa": "Philadelphia 76ers",
    "canale": "Prime Video"
+  },
+  {
+   "data": "2027-04-09",
+   "ora": "01:00",
+   "ospite": "Philadelphia 76ers",
+   "casa": "Miami Heat",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-04-09",
+   "ora": "03:30",
+   "ospite": "Golden State Warriors",
+   "casa": "Oklahoma City Thunder",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-04-10",
+   "ora": "01:00",
+   "ospite": "Detroit Pistons",
+   "casa": "New York Knicks",
+   "canale": "Prime Video",
+   "sep": "vs"
+  },
+  {
+   "data": "2027-04-10",
+   "ora": "03:30",
+   "ospite": "Denver Nuggets",
+   "casa": "San Antonio Spurs",
+   "canale": "Prime Video",
+   "sep": "vs"
   }
  ]
 }
