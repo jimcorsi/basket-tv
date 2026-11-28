@@ -16,7 +16,8 @@ h1{font-size:1.35rem;margin:8px 0 2px;letter-spacing:-.01em}
 .tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0 10px;z-index:5}
 .tabs button{flex:1;font:inherit;font-weight:600;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--mute);min-width:0}
 .tabs button[aria-selected=true]{color:#fff;border-color:transparent}
-#tab-tv[aria-selected=true]{background:var(--tvb)}#tab-el[aria-selected=true]{background:var(--el)}#tab-nba[aria-selected=true]{background:var(--nba)}
+#tab-tv[aria-selected=true]{background:var(--tvb)}#tab-el[aria-selected=true]{background:var(--el)}#tab-nba[aria-selected=true]{background:var(--nba)}#tab-cl[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;margin:6px 0}.tbl th{color:var(--mute);font-weight:500;text-align:right;padding:4px 3px}.tbl td{padding:6px 3px;text-align:right;border-top:1px solid var(--line)}.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}.tbl tr.hl td{font-weight:700;background:rgba(127,127,127,.12)}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .hero .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
@@ -53,10 +54,12 @@ details{margin-top:18px}summary{cursor:pointer;color:var(--mute);font-size:.85re
 <button id="tab-tv" role="tab" aria-selected="true">Treviso</button>
 <button id="tab-el" role="tab" aria-selected="false">Eurolega</button>
 <button id="tab-nba" role="tab" aria-selected="false">NBA</button>
+<button id="tab-cl" role="tab" aria-selected="false">Classifiche</button>
 </div>
 <section class="pane tv" id="p-tv"></section>
 <section class="pane el" id="p-el" hidden></section>
 <section class="pane nba" id="p-nba" hidden></section>
+<section class="pane cl" id="p-cl" hidden></section>
 <p class="foot" id="foot"></p>
 </div>
 <script>
@@ -73,7 +76,7 @@ const cd=(s)=>{const n=diff(s);return n===0?'Oggi':n===1?'Domani':n<0?'Passata':
 const esc=(t)=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short=(n)=>n.replace('Olimpia Milano','Milano').replace('Armani ','').replace('Nutribullet ','');
 const isNow=(r)=>diff(r.data)===0&&(!r.ora||r.ora<=nowHM);
-let D=null,flt='all',nbaAll=true;
+let D=null,flt='all',nbaAll=true,nbaTv=false,clk='lba';
 function hero(k,match,sub,r){return '<div class="hero"><div class="k">'+k+'</div><div class="m">'+match+'</div><div>'+sub+'</div><span class="cd">'+cd(r.data)+' · '+fd(r.data)+(r.ora?' '+r.ora:'')+'</span></div>'}
 function groupDays(rows,render){let out='',last='';rows.forEach(r=>{if(r.data!==last){last=r.data;out+='<div class="day">'+fd(r.data)+' · '+cd(r.data)+'</div>'}out+=render(r)});return out}
 function tvMatch(r){return r.casa_trasf==='Casa'?'Treviso – '+short(r.avversario):short(r.avversario)+' – Treviso'}
@@ -104,6 +107,7 @@ function elRow(r){const b=r.tags.map(t=>'<span class="badge">'+(t==='m'?'MIL':'V
 function drawEl(){
   const rows=elList();
   let h='<div class="chips">'+[['all','Tutte'],['m','Milano'],['v','Virtus']].map(([k,l])=>'<button data-f="'+k+'" aria-selected="'+(flt===k)+'">'+l+'</button>').join('')+'</div>';
+  h+='<div class="note" style="margin:0 0 6px">📺 Tutta l\'Eurolega è su Sky Sport / NOW (esclusiva Italia).</div>';
   if(rows[0])h+=hero('Prossima Eurolega italiana',esc(rows[0].match),'Giornata '+rows[0].giornata+(rows[0].derby?' · derby':''),rows[0]);
   h+=groupDays(rows.slice(1,16),elRow);
   if(rows.length>16)h+='<details><summary>Altre '+(rows.length-16)+' partite</summary>'+groupDays(rows.slice(16),elRow)+'</details>';
@@ -116,20 +120,38 @@ function drawNba(){
   const tn=todayStr,hm=nowHM;
   let rows=D.nba.filter(r=>r.data>tn||(r.data===tn&&r.ora>=hm)).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));
   if(!nbaAll)rows=rows.filter(r=>[0,6].includes(wd(r.data)));
+  if(nbaTv)rows=rows.filter(r=>r.canale);
   const nx=rows.slice(0,8),after=rows.slice(8);
   const f0=rows.filter(r=>r.canale)[0];
   const feat=after.filter(r=>r.canale&&r!==f0),rest=after.filter(r=>!r.canale);
-  let h='<div class="chips"><button data-n="we" aria-selected="'+(!nbaAll)+'">Solo weekend</button><button data-n="all" aria-selected="'+nbaAll+'">Tutte</button></div>';
+  let h='<div class="chips"><button data-n="we" aria-selected="'+(!nbaAll)+'">Solo weekend</button><button data-n="all" aria-selected="'+nbaAll+'">Tutte</button><button data-n="tv" aria-selected="'+nbaTv+'">📺 Solo TV italiana</button></div>';
   if(nx[0])h+='<div class="day" style="margin-top:14px">Prossime partite NBA</div>'+groupDays(nx,nbaRow);
   if(f0)h+=hero('In primo piano · Prime Video / NOW',nbaM(f0),f0.canale,f0);
   if(feat.length)h+='<div class="day" style="margin-top:14px">Altre su Prime Video e NOW ('+feat.length+')</div>'+groupDays(feat,nbaRow);
   h+='<details><summary>Altre partite NBA ('+rest.length+')</summary>'+groupDays(rest,nbaRow)+'</details>';
   h+='<div class="note">Calendario completo: NBA.com (orari ET convertiti in ora italiana; non incluse le partite NBA Cup dal 4 all\'11 dicembre, ancora da definire). Prime Video: partite in esclusiva in Italia, comprese quelle in prima serata. Sky Sport / NOW: finora solo le 5 del Christmas Day; Sky pubblica le altre pochi giorni prima, controlla <a href="https://sport.sky.it/nba" target="_blank" rel="noopener">sport.sky.it/nba</a>. Con «vs» l\'ordine delle squadre non indica casa/trasferta.</div>';
   $('#p-nba').innerHTML=h;
-  $('#p-nba').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{nbaAll=b.dataset.n==='all';drawNba()});
+  $('#p-nba').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const k=b.dataset.n;if(k==='tv')nbaTv=!nbaTv;else nbaAll=k==='all';drawNba()});
 }
-function tab(p){['tv','el','nba'].forEach(i=>{$('#p-'+i).hidden=i!==p;$('#tab-'+i).setAttribute('aria-selected',i===p)});try{localStorage.setItem('tab',p)}catch(e){}}
-['tv','el','nba'].forEach(i=>$('#tab-'+i).onclick=()=>tab(i));
+
+function drawCl(){
+  const C=D.classifiche;if(!C){$('#p-cl').innerHTML='<div class="note">Classifiche non disponibili.</div>';return}
+  const hl=(n)=>/Treviso|Milano|Virtus/.test(n)?' class="hl"':'';
+  let h='<div class="chips">'+[['lba','LBA'],['el','Eurolega'],['nba','NBA']].map(([k,l])=>'<button data-c="'+k+'" aria-selected="'+(clk===k)+'">'+l+'</button>').join('')+'</div>';
+  if(clk==='lba'){const c=C.lba;
+    h+='<div class="note">Classifica '+esc(c.agg)+' · fonte '+esc(c.src)+'</div><table class="tbl"><tr><th>#</th><th>Squadra</th><th>Pt</th><th>V-P</th><th>Diff</th></tr>'+c.rows.map(r=>'<tr'+hl(r[1])+'><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'-'+r[4]+'</td><td>'+(r[5]-r[6]>0?'+':'')+(r[5]-r[6])+'</td></tr>').join('')+'</table>';
+    const R=D.risultati_lba;if(R)h+='<div class="day">Risultati '+R.giornata+'ª giornata</div>'+R.rows.map(r=>'<div class="g"><span class="t">'+fd(r[0]).slice(0,6)+'</span><span class="n"><b'+(/Treviso/.test(r[1]+r[2])?' style="color:var(--win)"':'')+'>'+esc(r[1])+' – '+esc(r[2])+'</b></span><span><b>'+r[3]+'</b></span></div>').join('')+'<div class="note">Solo l\'ultima giornata disponibile; calendario e risultati di Treviso nella scheda Treviso.</div>';
+  }else if(clk==='el'){const c=C.el;
+    h+='<div class="note">Classifica '+esc(c.agg)+' · fonte '+esc(c.src)+'.</div><table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>Diff</th></tr>'+c.rows.map((r,i)=>'<tr'+hl(r[0])+'><td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+(r[3]-r[4]>0?'+':'')+(r[3]-r[4])+'</td></tr>').join('')+'</table><div class="note">Risultati Eurolega: non disponibili in questa versione.</div>';
+  }else{const c=C.nba;
+    h+='<div class="note">Classifica NBA · fonte '+esc(c.src)+' ('+esc(c.agg)+')</div>';
+    [['Est',c.est],['Ovest',c.ovest]].forEach(([t,rows])=>{h+='<div class="day">'+t+'</div><table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>%</th></tr>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+(r[1]/(r[1]+r[2])).toFixed(3).slice(1)+'</td></tr>').join('')+'</table>'});
+    h+='<div class="note">Risultati NBA: non disponibili in questa versione.</div>';}
+  $('#p-cl').innerHTML=h;
+  $('#p-cl').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{clk=b.dataset.c;drawCl()});
+}
+function tab(p){['tv','el','nba','cl'].forEach(i=>{$('#p-'+i).hidden=i!==p;$('#tab-'+i).setAttribute('aria-selected',i===p)});try{localStorage.setItem('tab',p)}catch(e){}}
+['tv','el','nba','cl'].forEach(i=>$('#tab-'+i).onclick=()=>tab(i));
 /* ---------- Aggiornamento da siti configurati (www/sources.json) ---------- */
 let BASE=null,CFG={slots:['06:30','18:30'],proxy:'',sources:[]},REPORT={},refreshing=false;
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -172,7 +194,7 @@ function applyJson(d,json,src){const arr=dig(json,src.path||''),rep={eventi:Arra
 function rebuild(){D=JSON.parse(JSON.stringify(BASE));REPORT={};
   for(const s of CFG.sources){if(!s.enabled||!s.url)continue;const txt=LS.get('txt_'+s.id);if(!txt)continue;
     try{REPORT[s.id]=s.type==='json'?applyJson(D,JSON.parse(txt),s):applyIcs(D,parseICS(txt),s)}catch(e){REPORT[s.id]={err:String(e.message||e)}}}
-  drawTv();drawEl();drawNba();drawSrc()}
+  drawTv();drawEl();drawNba();drawCl();drawSrc()}
 function fmtTs(ts){if(!ts)return 'mai';const p=romeParts(new Date(ts));return p.day+'/'+p.month+' '+p.hour+':'+p.minute}
 function drawSrc(){const st=LS.get('st')||{src:{}};let ok=0,tot=0,h='';
   CFG.sources.forEach(s=>{if(!s.enabled||!s.url){h+='<div class="row"><b>'+esc(s.nome||s.id)+'</b>: non attiva'+(s.nota?' ('+esc(s.nota)+')':'')+'</div>';return}
@@ -197,7 +219,7 @@ function start(data,cfg){BASE=data;if(cfg)CFG=Object.assign(CFG,cfg);
   $('#foot').textContent='Orari italiani. Fonti: calendario TVB (Google Calendar del club), calendari Eurolega (OA Sport) e NBA Prime Video (sportando.basketball) inseriti a mano nel file dati. Risultati Eurolega recenti non inclusi.';
   rebuild();$('#btn-ref').onclick=()=>refresh();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeAuto()});maybeAuto();
-  try{const p=localStorage.getItem('tab');if(['tv','el','nba'].includes(p))tab(p)}catch(e){}}
+  try{const p=localStorage.getItem('tab');if(['tv','el','nba','cl'].includes(p))tab(p)}catch(e){}}
 if(DATA_INLINE)start(DATA_INLINE,null);
 else Promise.all([fetch('data.json').then(r=>r.json()),fetch('sources.json').then(r=>r.json()).catch(()=>null)]).then(([d,c])=>start(d,c)).catch(()=>{$('#p-tv').textContent='Dati non disponibili. Riapri con connessione.'});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
