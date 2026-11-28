@@ -111,15 +111,15 @@ function drawEl(){
   $('#p-el').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;drawEl()});
 }
 function nbaM(r){return esc(r.ospite)+(r.sep==='vs'?' vs ':' @ ')+esc(r.casa)}
-function nbaRow(r){const w=[0,6].includes(wd(r.data));return '<div class="g"><span class="t">'+r.ora+'</span><span class="n"><b>'+nbaM(r)+'</b><small>'+esc(r.canale)+(w?' · weekend':'')+'</small></span><span><span class="badge">Prime</span></span></div>'}
+function nbaRow(r){const w=[0,6].includes(wd(r.data));return '<div class="g"><span class="t">'+r.ora+'</span><span class="n"><b>'+nbaM(r)+'</b><small>'+esc(r.canale)+(w?' · weekend':'')+'</small></span><span><span class="badge">'+(/Prime/.test(r.canale)?'Prime':'NOW')+'</span></span></div>'}
 function drawNba(){
   let rows=D.nba.filter(r=>diff(r.data)>=0).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));
   const we=rows.filter(r=>[0,6].includes(wd(r.data)));
   const show=nbaAll?rows:we;
   let h='<div class="chips"><button data-n="we" aria-selected="'+(!nbaAll)+'">Solo weekend</button><button data-n="all" aria-selected="'+nbaAll+'">Tutte</button></div>';
-  if(show[0])h+=hero('Prossima NBA su Prime Video',nbaM(show[0]),(show[0].canale||'Prime Video'),show[0]);
+  if(show[0])h+=hero('Prossima NBA (Prime / NOW)',nbaM(show[0]),(show[0].canale||'Prime Video'),show[0]);
   h+=groupDays(show.slice(1),nbaRow);
-  h+='<div class="note">Solo partite su Prime Video: 17 in prima serata italiana più quelle dell\'elenco ufficiale NBA.com, convertite da ET a ora italiana. Con «vs» l\'ordine delle squadre non indica casa/trasferta. Le partite NBA su Sky Sport Basket / NOW non hanno un elenco completo: controlla <a href="https://sport.sky.it/nba" target="_blank" rel="noopener">sport.sky.it/nba</a>.</div>';
+  h+='<div class="note">Prime Video: 17 partite in prima serata italiana più quelle dell\'elenco ufficiale NBA.com, convertite da ET a ora italiana. Sky Sport / NOW: per ora solo le 5 del Christmas Day. Sky pubblica le altre pochi giorni prima, quindi i weekend NBA su NOW vanno controllati su <a href="https://sport.sky.it/nba" target="_blank" rel="noopener">sport.sky.it/nba</a>. Con «vs» l\'ordine delle squadre non indica casa/trasferta.</div>';
   $('#p-nba').innerHTML=h;
   $('#p-nba').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{nbaAll=b.dataset.n==='all';drawNba()});
 }
