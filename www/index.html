@@ -168,12 +168,13 @@ function drawCl(){
   if(clk==='lba'){
     h+='<table class="tbl"><tr><th>#</th><th>Squadra</th><th>Pt</th><th>V-P</th><th>Diff</th></tr>'+c.rows.map(r=>tr(r[1],'<td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'-'+r[4]+'</td><td>'+(r[5]-r[6]>0?'+':'')+(r[5]-r[6])+'</td>',hl(r[1]))).join('')+'</table>';
     h+=nextRound('lba');
-    const R=D.risultati_lba;if(R)h+='<div class="day">Risultati '+R.giornata+'ª giornata</div>'+R.rows.map(r=>'<div class="g"><span class="t">'+fd(r[0]).slice(0,6)+'</span><span class="n"><b'+(/Treviso/.test(r[1]+r[2])?' style="color:var(--win)"':'')+'>'+esc(r[1])+' – '+esc(r[2])+'</b></span><span><b>'+r[3]+'</b></span></div>').join('');
+    const R=D.risultati_lba;if(R)h+='<div class="day">Risultati '+R.giornata+'ª giornata (parziale)</div>'+R.rows.map(r=>'<div class="g"><span class="t">'+fd(r[0]).slice(0,6)+'</span><span class="n"><b'+(/Treviso/.test(r[1]+r[2])?' style="color:var(--win)"':'')+'>'+esc(r[1])+' – '+esc(r[2])+'</b></span><span>'+(r[3]?'<b>'+r[3]+'</b>':'<span class="badge">'+r[4]+'</span>')+'</span></div>').join('');
   }else if(clk==='el'){
-    h+='<table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>Diff</th></tr>'+c.rows.map((r,i)=>tr(r[0],'<td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+(r[3]-r[4]>0?'+':'')+(r[3]-r[4])+'</td>',hl(r[0]))).join('')+'</table>'+nextRound('el')+'<div class="note">Risultati Eurolega: non disponibili in questa versione.</div>';
+    h+='<table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>%</th></tr>'+c.rows.map((r,i)=>tr(r[0],'<td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+Math.round(r[1]/(r[1]+r[2])*100)+'</td>',hl(r[0]))).join('')+'</table>'+nextRound('el');
+    const RE=D.risultati_el;if(RE)h+='<div class="day">Risultati '+RE.giornata+'° turno</div>'+RE.rows.map(r=>'<div class="g"><span class="t">'+fd(r[0]).slice(0,6)+'</span><span class="n"><b'+(/Milano|Virtus/.test(r[1]+r[2])?' style="color:var(--win)"':'')+'>'+esc(r[1])+' – '+esc(r[2])+'</b></span><span><b>'+r[3]+'</b></span></div>').join('');
   }else{
     [['Est',c.est],['Ovest',c.ovest]].forEach(([t,rows])=>{h+='<div class="day">'+t+'</div><table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>%</th></tr>'+rows.map((r,i)=>tr(r[0],'<td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+(r[1]/(r[1]+r[2])).toFixed(3).slice(1)+'</td>')).join('')+'</table>'});
-    h+=nextRound('nba')+'<div class="note">Risultati NBA: non disponibili in questa versione.</div>';}
+    h+=nextRound('nba')+'<div class="note">Risultati NBA: non disponibili in questa versione; la classifica è la fonte più aggiornata.</div>';}
   $('#p-cl').innerHTML=h;
   $('#p-cl').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{clk=b.dataset.c;clTeam=null;drawCl()});
   $('#p-cl').querySelectorAll('tr[data-t]').forEach(r=>r.onclick=()=>{clTeam=r.dataset.t;drawCl();window.scrollTo(0,0)});
