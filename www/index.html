@@ -17,7 +17,7 @@ h1{font-size:1.35rem;margin:8px 0 2px;letter-spacing:-.01em}
 .tabs button{flex:1;font:inherit;font-weight:600;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--mute);min-width:0}
 .tabs button[aria-selected=true]{color:#fff;border-color:transparent}
 #tab-tv[aria-selected=true]{background:var(--tvb)}#tab-el[aria-selected=true]{background:var(--el)}#tab-nba[aria-selected=true]{background:var(--nba)}#tab-cl[aria-selected=true]{background:var(--fg);color:var(--bg)}
-.tbl{width:100%;border-collapse:collapse;font-size:.85rem;margin:6px 0}.tbl th{color:var(--mute);font-weight:500;text-align:right;padding:4px 3px}.tbl td{padding:6px 3px;text-align:right;border-top:1px solid var(--line)}.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}.tbl tr.hl td{font-weight:700;background:rgba(127,127,127,.12)}
+.back{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}.tbl{width:100%;border-collapse:collapse;font-size:.85rem;margin:6px 0}.tbl th{color:var(--mute);font-weight:500;text-align:right;padding:4px 3px}.tbl td{padding:6px 3px;text-align:right;border-top:1px solid var(--line)}.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}.tbl tr.hl td{font-weight:700;background:rgba(127,127,127,.12)}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .hero .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
@@ -134,21 +134,49 @@ function drawNba(){
   $('#p-nba').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const k=b.dataset.n;if(k==='tv')nbaTv=!nbaTv;else nbaAll=k==='all';drawNba()});
 }
 
+let clTeam=null;
+function stale(dt){const n=-diff(dt);return fdn(dt)+(n>0?' ('+n+' giorni fa'+(n>7?' · dati vecchi, serve nuovo aggiornamento':'')+')':'')}
+function fdn(s){const d=new Date(s+'T00:00:00Z');return d.getUTCDate()+' '+MM[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function teamNext(k,t){
+  if(k==='nba')return D.nba.filter(r=>(r.casa===t||r.ospite===t)&&(r.data>todayStr||(r.data===todayStr&&r.ora>=nowHM))).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora)).slice(0,5).map(r=>({d:r.data,o:r.ora,m:nbaM(r),tv:r.canale}));
+  if(k==='el')return D.eurolega.filter(r=>r.squadra===t&&diff(r.data)>=0).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora)).slice(0,5).map(r=>({d:r.data,o:r.ora,m:(r.sede==='Casa'?short(t)+' – '+short(r.avversario):short(r.avversario)+' – '+short(t)),tv:'Sky Sport / NOW'}));
+  if(k==='lba'&&t==='Treviso')return D.lba.filter(r=>!r.risultato&&diff(r.data)>=0).slice(0,5).map(r=>({d:r.data,o:r.ora||'',m:tvMatch(r),tv:''}));
+  return null}
+const fxRow=(x)=>'<div class="g"><span class="t">'+(x.o||'—')+'</span><span class="n"><b>'+x.m+'</b><small>'+fd(x.d)+' · '+cd(x.d)+(x.tv?' · '+esc(x.tv):'')+'</small></span></div>';
+function nextRound(k){
+  if(k==='nba'){const up=D.nba.filter(r=>r.data>todayStr||(r.data===todayStr&&r.ora>=nowHM)).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));if(!up[0])return '';
+    const day=up[0].data,sameDay=up.filter(r=>r.data===day||(r.data===addD(day,1)&&r.ora<'12:00'));
+    return '<div class="day">Prossime partite (notte del '+fd(day)+')</div>'+sameDay.map(r=>nbaRow(r)).join('')}
+  if(k==='el'){const rows=elList_all();return '<div class="day">Prossima giornata (solo italiane)</div>'+(rows.length?groupDays(rows,elRow):'<div class="note">Nessuna partita in calendario.</div>')}
+  const t=teamNext('lba','Treviso')||[];return '<div class="day">Prossima giornata</div>'+(t[0]?fxRow(t[0]):'')+'<div class="note">Il calendario delle altre squadre non è nei dati: qui solo Treviso.</div>'}
+function addD(s,n){return new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10)}
+function elList_all(){const f=flt;flt='all';const r=elList();flt=f;const g=r[0]?r[0].giornata:null;return r.filter(x=>x.giornata===g)}
+function teamView(k,t){
+  const R=(D.rosters||{})[k]||{},pl=R[t],nx=teamNext(k,t);
+  let h='<button class="back" type="button" id="cl-back">← Classifica</button><div class="day" style="margin-top:10px">'+esc(t)+'</div>';
+  h+='<div class="day">Prossime partite</div>'+(nx&&nx.length?nx.map(fxRow).join(''):'<div class="note">'+(nx===null?'Calendario non presente nei dati per questa squadra.':'Nessuna partita in calendario.')+'</div>');
+  h+='<div class="day">Giocatori</div>'+(pl?'<div class="note" style="color:var(--fg)">'+pl.map(esc).join(' · ')+'</div><div class="note">'+(k==='nba'?'Fonte Sky Sport, ottobre 2026: rotazione senza il quintetto base (non nel testo della fonte). Possibili cambi successivi.':'Fonte Sky Sport (quintetto + roster di inizio stagione). Possibili cambi successivi.')+'</div>':'<div class="note">Roster non disponibile'+(k==='el'?' per l\'Eurolega 2026-27 (non trovato in fonte verificabile).':'.')+(k==='el'?'':'')+'</div>');
+  return h}
 function drawCl(){
   const C=D.classifiche;if(!C){$('#p-cl').innerHTML='<div class="note">Classifiche non disponibili.</div>';return}
   const hl=(n)=>/Treviso|Milano|Virtus/.test(n)?' class="hl"':'';
+  const tr=(t,inner,cls)=>'<tr'+(cls||'')+' data-t="'+esc(t)+'" style="cursor:pointer">'+inner+'</tr>';
   let h='<div class="chips">'+[['lba','LBA'],['el','Eurolega'],['nba','NBA']].map(([k,l])=>'<button data-c="'+k+'" aria-selected="'+(clk===k)+'">'+l+'</button>').join('')+'</div>';
-  if(clk==='lba'){const c=C.lba;
-    h+='<div class="note">Classifica '+esc(c.agg)+' · fonte '+esc(c.src)+'</div><table class="tbl"><tr><th>#</th><th>Squadra</th><th>Pt</th><th>V-P</th><th>Diff</th></tr>'+c.rows.map(r=>'<tr'+hl(r[1])+'><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'-'+r[4]+'</td><td>'+(r[5]-r[6]>0?'+':'')+(r[5]-r[6])+'</td></tr>').join('')+'</table>';
-    const R=D.risultati_lba;if(R)h+='<div class="day">Risultati '+R.giornata+'ª giornata</div>'+R.rows.map(r=>'<div class="g"><span class="t">'+fd(r[0]).slice(0,6)+'</span><span class="n"><b'+(/Treviso/.test(r[1]+r[2])?' style="color:var(--win)"':'')+'>'+esc(r[1])+' – '+esc(r[2])+'</b></span><span><b>'+r[3]+'</b></span></div>').join('')+'<div class="note">Solo l\'ultima giornata disponibile; calendario e risultati di Treviso nella scheda Treviso.</div>';
-  }else if(clk==='el'){const c=C.el;
-    h+='<div class="note">Classifica '+esc(c.agg)+' · fonte '+esc(c.src)+'.</div><table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>Diff</th></tr>'+c.rows.map((r,i)=>'<tr'+hl(r[0])+'><td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+(r[3]-r[4]>0?'+':'')+(r[3]-r[4])+'</td></tr>').join('')+'</table><div class="note">Risultati Eurolega: non disponibili in questa versione.</div>';
-  }else{const c=C.nba;
-    h+='<div class="note">Classifica NBA · fonte '+esc(c.src)+' ('+esc(c.agg)+')</div>';
-    [['Est',c.est],['Ovest',c.ovest]].forEach(([t,rows])=>{h+='<div class="day">'+t+'</div><table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>%</th></tr>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+(r[1]/(r[1]+r[2])).toFixed(3).slice(1)+'</td></tr>').join('')+'</table>'});
-    h+='<div class="note">Risultati NBA: non disponibili in questa versione.</div>';}
+  const c=C[clk];
+  if(clTeam){h+=teamView(clk,clTeam);$('#p-cl').innerHTML=h;$('#p-cl').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{clk=b.dataset.c;clTeam=null;drawCl()});$('#cl-back').onclick=()=>{clTeam=null;drawCl()};return}
+  h+='<div class="note"><b>Classifica aggiornata al '+stale(c.data)+'</b> · '+esc(c.agg)+' · fonte '+esc(c.src)+'. Tocca una squadra per giocatori e prossime partite.</div>';
+  if(clk==='lba'){
+    h+='<table class="tbl"><tr><th>#</th><th>Squadra</th><th>Pt</th><th>V-P</th><th>Diff</th></tr>'+c.rows.map(r=>tr(r[1],'<td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'-'+r[4]+'</td><td>'+(r[5]-r[6]>0?'+':'')+(r[5]-r[6])+'</td>',hl(r[1]))).join('')+'</table>';
+    h+=nextRound('lba');
+    const R=D.risultati_lba;if(R)h+='<div class="day">Risultati '+R.giornata+'ª giornata</div>'+R.rows.map(r=>'<div class="g"><span class="t">'+fd(r[0]).slice(0,6)+'</span><span class="n"><b'+(/Treviso/.test(r[1]+r[2])?' style="color:var(--win)"':'')+'>'+esc(r[1])+' – '+esc(r[2])+'</b></span><span><b>'+r[3]+'</b></span></div>').join('');
+  }else if(clk==='el'){
+    h+='<table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>Diff</th></tr>'+c.rows.map((r,i)=>tr(r[0],'<td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+(r[3]-r[4]>0?'+':'')+(r[3]-r[4])+'</td>',hl(r[0]))).join('')+'</table>'+nextRound('el')+'<div class="note">Risultati Eurolega: non disponibili in questa versione.</div>';
+  }else{
+    [['Est',c.est],['Ovest',c.ovest]].forEach(([t,rows])=>{h+='<div class="day">'+t+'</div><table class="tbl"><tr><th>#</th><th>Squadra</th><th>V-P</th><th>%</th></tr>'+rows.map((r,i)=>tr(r[0],'<td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+r[1]+'-'+r[2]+'</td><td>'+(r[1]/(r[1]+r[2])).toFixed(3).slice(1)+'</td>')).join('')+'</table>'});
+    h+=nextRound('nba')+'<div class="note">Risultati NBA: non disponibili in questa versione.</div>';}
   $('#p-cl').innerHTML=h;
-  $('#p-cl').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{clk=b.dataset.c;drawCl()});
+  $('#p-cl').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{clk=b.dataset.c;clTeam=null;drawCl()});
+  $('#p-cl').querySelectorAll('tr[data-t]').forEach(r=>r.onclick=()=>{clTeam=r.dataset.t;drawCl();window.scrollTo(0,0)});
 }
 function tab(p){['tv','el','nba','cl'].forEach(i=>{$('#p-'+i).hidden=i!==p;$('#tab-'+i).setAttribute('aria-selected',i===p)});try{localStorage.setItem('tab',p)}catch(e){}}
 ['tv','el','nba','cl'].forEach(i=>$('#tab-'+i).onclick=()=>tab(i));
