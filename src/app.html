@@ -154,7 +154,7 @@ function teamView(k,t){
   const R=(D.rosters||{})[k]||{},pl=R[t],nx=teamNext(k,t);
   let h='<button class="back" type="button" id="cl-back">← Classifica</button><div class="day" style="margin-top:10px">'+esc(t)+'</div>';
   h+='<div class="day">Prossime partite</div>'+(nx&&nx.length?nx.map(fxRow).join(''):'<div class="note">'+(nx===null?'Calendario non presente nei dati per questa squadra.':'Nessuna partita in calendario.')+'</div>');
-  h+='<div class="day">Giocatori</div>'+(pl?'<div class="note" style="color:var(--fg)">'+pl.map(esc).join(' · ')+'</div><div class="note">'+(k==='nba'?'Fonte Sky Sport, ottobre 2026: rotazione senza il quintetto base (non nel testo della fonte). Possibili cambi successivi.':'Fonte Sky Sport (quintetto + roster di inizio stagione). Possibili cambi successivi.')+'</div>':'<div class="note">Roster non disponibile'+(k==='el'?' per l\'Eurolega 2026-27 (non trovato in fonte verificabile).':'.')+(k==='el'?'':'')+'</div>');
+  h+='<div class="day">Giocatori</div>'+(pl?'<div class="note" style="color:var(--fg)">'+pl.map(esc).join(' · ')+'</div><div class="note">'+(k==='nba'?(t==='Los Angeles Lakers'?'Fonte: nba.com (sito ufficiale), roster completo.':'Fonte Sky Sport, ottobre 2026: rotazione senza il quintetto base (non nel testo della fonte). Possibili cambi successivi.'):'Fonte OA Sport, 23 settembre 2026 (con nazionalità). Possibili cambi successivi.')+'</div>':'<div class="note">Roster non disponibile'+(k==='el'?' per l\'Eurolega 2026-27 (non trovato in fonte verificabile).':'.')+(k==='el'?'':'')+'</div>');
   return h}
 function drawCl(){
   const C=D.classifiche;if(!C){$('#p-cl').innerHTML='<div class="note">Classifiche non disponibili.</div>';return}
