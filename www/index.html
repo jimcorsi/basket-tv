@@ -51,7 +51,7 @@ details{margin-top:18px}summary{cursor:pointer;color:var(--mute);font-size:.85re
 <div class="sub" id="sub"></div>
 <details class="src" id="src-box"><summary id="src-sum">Fonti</summary><div id="src-list"></div></details>
 <div class="tabs" role="tablist">
-<button id="tab-tv" role="tab" aria-selected="true">Treviso</button>
+<button id="tab-tv" role="tab" aria-selected="true">LBA</button>
 <button id="tab-el" role="tab" aria-selected="false">Eurolega</button>
 <button id="tab-nba" role="tab" aria-selected="false">NBA</button>
 <button id="tab-cl" role="tab" aria-selected="false">Classifiche</button>
@@ -85,7 +85,8 @@ function drawTv(){
   const up=D.lba.filter(r=>diff(r.data)>0||(diff(r.data)===0&&!r.risultato&&!isNow(r))), past=D.lba.filter(r=>!up.includes(r)).reverse();
   let h='';
   if(up[0]){h+=hero('Prossima partita LBA',esc(tvMatch(up[0])),esc(up[0].impianto)+' · giornata '+up[0].giornata,up[0])}
-  h+='<div class="day" style="margin-top:0">Calendario</div>'+groupDays(up.slice(1,13),tvRow);
+  h+=nextRound('lba')+lbaFull();
+  h+='<div class="day">Calendario Treviso</div>'+groupDays(up.slice(1,13),tvRow);
   if(up.length>13)h+='<details><summary>Altre '+(up.length-13)+' partite</summary>'+groupDays(up.slice(13),tvRow)+'</details>';
   h+='<details><summary>Già giocate ('+past.length+')</summary>'+past.map(tvRow).join('')+'</details>';
   $('#p-tv').innerHTML=h;
