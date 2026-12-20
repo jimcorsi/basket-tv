@@ -75,6 +75,10 @@ const fd=(s)=>{const d=new Date(s+'T00:00:00Z');return GG[d.getUTCDay()]+' '+d.g
 const cd=(s)=>{const n=diff(s);return n===0?'Oggi':n===1?'Domani':n<0?'Passata':'Tra '+n+' giorni'};
 const esc=(t)=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short=(n)=>n.replace('Olimpia Milano','Milano').replace('Armani ','').replace('Nutribullet ','');
+const toMin=(h)=>+h.slice(0,2)*60+ +h.slice(3,5);
+const keep=(r)=>r.data>todayStr||(r.data===todayStr&&(!r.ora||toMin(nowHM)<=toMin(r.ora)+120));
+const started=(r)=>r.data===todayStr&&!!r.ora&&r.ora<=nowHM;
+const stTag=(r)=>started(r)?' · 🔴 iniziata':'';
 const isNow=(r)=>diff(r.data)===0&&(!r.ora||r.ora<=nowHM);
 let D=null,flt='all',nbaAll=true,nbaTv=false,clk='lba';
 function hero(k,match,sub,r){return '<div class="hero"><div class="k">'+k+'</div><div class="m">'+match+'</div><div>'+sub+'</div><span class="cd">'+cd(r.data)+' · '+fd(r.data)+(r.ora?' '+r.ora:'')+'</span></div>'}
@@ -82,7 +86,7 @@ function groupDays(rows,render){let out='',last='';rows.forEach(r=>{if(r.data!==
 function tvMatch(r){return r.casa_trasf==='Casa'?'Treviso – '+short(r.avversario):short(r.avversario)+' – Treviso'}
 function tvRow(r){return '<div class="g"><span class="t">'+(r.ora||'—')+'</span><span class="n"><b>'+esc(tvMatch(r))+'</b><small>G'+r.giornata+' · '+esc(r.impianto)+'</small></span><span class="r">'+(r.risultato?'<span class="'+(r.esito==='V'?'W':'L')+'">'+r.esito+' '+r.risultato+'</span>':(diff(r.data)<0||isNow(r)?'<span class="badge">risultato n.d.</span>':''))+'</span></div>'}
 function drawTv(){
-  const up=D.lba.filter(r=>diff(r.data)>0||(diff(r.data)===0&&!r.risultato&&!isNow(r))), past=D.lba.filter(r=>!up.includes(r)).reverse();
+  const up=D.lba.filter(r=>diff(r.data)>0||(diff(r.data)===0&&!r.risultato&&keep(r))), past=D.lba.filter(r=>!up.includes(r)).reverse();
   let h='';
   if(up[0]){h+=hero('Prossima partita LBA',esc(tvMatch(up[0])),esc(up[0].impianto)+' · giornata '+up[0].giornata,up[0])}
   h+=nextRound('lba')+lbaFull();
@@ -93,7 +97,7 @@ function drawTv(){
 }
 function elList(){
   const seen={},rows=[];
-  D.eurolega.filter(r=>diff(r.data)>=0).forEach(r=>{
+  D.eurolega.filter(keep).forEach(r=>{
     const derby=(r.avversario==='Virtus Bologna'||r.avversario==='Olimpia Milano');
     if(derby){if(seen[r.data])return;seen[r.data]=1;const mil=r.squadra==='Olimpia Milano',casa=r.sede==='Casa';
       rows.push({...r,derby:true,match:(mil===casa?'Milano – Virtus':'Virtus – Milano'),tags:['m','v']});return}
@@ -104,7 +108,7 @@ function elList(){
   return rows.filter(r=>flt==='all'||r.tags.includes(flt));
 }
 function elRow(r){const b=r.tags.map(t=>'<span class="badge">'+(t==='m'?'MIL':'VIR')+'</span>').join(' ');
-  return '<div class="g"><span class="t">'+r.ora+'</span><span class="n"><b>'+esc(r.match)+'</b><small>Eurolega · giornata '+r.giornata+(r.derby?' · derby italiano':'')+' · Sky Sport / NOW</small></span><span>'+b+'</span></div>'}
+  return '<div class="g"><span class="t">'+r.ora+'</span><span class="n"><b>'+esc(r.match)+'</b><small>Eurolega · giornata '+r.giornata+(r.derby?' · derby italiano':'')+' · Sky Sport / NOW'+stTag(r)+'</small></span><span>'+b+'</span></div>'}
 function drawEl(){
   const rows=elList();
   let h='<div class="chips">'+[['all','Tutte'],['m','Milano'],['v','Virtus']].map(([k,l])=>'<button data-f="'+k+'" aria-selected="'+(flt===k)+'">'+l+'</button>').join('')+'</div>';
@@ -116,10 +120,10 @@ function drawEl(){
   $('#p-el').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;drawEl()});
 }
 function nbaM(r){return esc(r.ospite)+(r.sep==='vs'?' vs ':' @ ')+esc(r.casa)}
-function nbaRow(r){const w=[0,6].includes(wd(r.data)),tv=r.canale||'';return '<div class="g"><span class="t">'+r.ora+'</span><span class="n"><b>'+nbaM(r)+'</b><small>'+(tv?esc(tv):'TV da verificare (Sky/NOW o League Pass)')+(w?' · weekend':'')+'</small></span><span>'+(tv?'<span class="badge">'+(/Prime/.test(tv)?'Prime':'NOW')+'</span>':'')+'</span></div>'}
+function nbaRow(r){const w=[0,6].includes(wd(r.data)),tv=r.canale||'';return '<div class="g"><span class="t">'+r.ora+'</span><span class="n"><b>'+nbaM(r)+'</b><small>'+(tv?esc(tv):'TV da verificare (Sky/NOW o League Pass)')+(w?' · weekend':'')+stTag(r)+'</small></span><span>'+(tv?'<span class="badge">'+(/Prime/.test(tv)?'Prime':'NOW')+'</span>':'')+'</span></div>'}
 function drawNba(){
   const tn=todayStr,hm=nowHM;
-  let rows=D.nba.filter(r=>r.data>tn||(r.data===tn&&r.ora>=hm)).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));
+  let rows=D.nba.filter(r=>keep(r)).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));
   if(!nbaAll)rows=rows.filter(r=>[0,6].includes(wd(r.data)));
   if(nbaTv)rows=rows.filter(r=>r.canale);
   const nx=rows.slice(0,8),after=rows.slice(8);
@@ -139,24 +143,24 @@ let clTeam=null;
 function stale(dt){const n=-diff(dt);return fdn(dt)+(n>0?' ('+n+' giorni fa'+(n>7?' · dati vecchi, serve nuovo aggiornamento':'')+')':'')}
 function fdn(s){const d=new Date(s+'T00:00:00Z');return d.getUTCDate()+' '+MM[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function teamNext(k,t){
-  if(k==='nba')return D.nba.filter(r=>(r.casa===t||r.ospite===t)&&(r.data>todayStr||(r.data===todayStr&&r.ora>=nowHM))).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora)).slice(0,5).map(r=>({d:r.data,o:r.ora,m:nbaM(r),tv:r.canale}));
+  if(k==='nba')return D.nba.filter(r=>(r.casa===t||r.ospite===t)&&keep(r)).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora)).slice(0,5).map(r=>({d:r.data,o:r.ora,m:nbaM(r),tv:r.canale}));
   if(k==='el')return D.eurolega.filter(r=>r.squadra===t&&diff(r.data)>=0).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora)).slice(0,5).map(r=>({d:r.data,o:r.ora,m:(r.sede==='Casa'?short(t)+' – '+short(r.avversario):short(r.avversario)+' – '+short(t)),tv:'Sky Sport / NOW'}));
   if(k==='lba'&&t==='Treviso'&&!lbaCal().length)return D.lba.filter(r=>!r.risultato&&diff(r.data)>=0).slice(0,5).map(r=>({d:r.data,o:r.ora||'',m:tvMatch(r),tv:''}));
   if(k==='lba'&&lbaCal().length)return lbaUp().filter(r=>r.casa===t||r.ospite===t).slice(0,5).map(lbaFx);
   return null}
 function lbaCal(){const C=D.calendario_lba;return C&&C.rows?C.rows.map(r=>({g:r[0],data:r[1],ora:r[2],casa:r[3],ospite:r[4],tv:r[5],esatta:r[6]})):[]}
-function lbaUp(){return lbaCal().filter(r=>r.data>=todayStr).sort((a,b)=>(a.data+(a.ora||'99')).localeCompare(b.data+(b.ora||'99')))}
+function lbaUp(){return lbaCal().filter(keep).sort((a,b)=>(a.data+(a.ora||'99')).localeCompare(b.data+(b.ora||'99')))}
 const lbaFx=(r)=>({d:r.data,o:r.ora||'',m:esc(short(r.casa))+' – '+esc(short(r.ospite)),tv:(r.tv||'')+(r.esatta?'':(r.tv?' · ':'')+'orario da definire')});
-function lbaRow(r){const x=lbaFx(r),t=/Treviso/.test(r.casa+r.ospite);const st=r.data===todayStr&&r.ora&&r.ora<=nowHM;return '<div class="g"><span class="t">'+(x.o||'—')+'</span><span class="n"><b'+(t?' style="color:var(--win)"':'')+'>'+x.m+'</b><small>'+esc(x.tv)+'</small></span>'+(st?'<span class="badge">iniziata</span>':'')+'</div>'}
+function lbaRow(r){const x=lbaFx(r),t=/Treviso/.test(r.casa+r.ospite);const st=started(r);return '<div class="g"><span class="t">'+(x.o||'—')+'</span><span class="n"><b'+(t?' style="color:var(--win)"':'')+'>'+x.m+'</b><small>'+esc(x.tv)+'</small></span>'+(st?'<span class="badge">iniziata</span>':'')+'</div>'}
 const fxRow=(x)=>'<div class="g"><span class="t">'+(x.o||'—')+'</span><span class="n"><b>'+x.m+'</b><small>'+fd(x.d)+' · '+cd(x.d)+(x.tv?' · '+esc(x.tv):'')+'</small></span></div>';
 function nextRound(k){
-  if(k==='nba'){const up=D.nba.filter(r=>r.data>todayStr||(r.data===todayStr&&r.ora>=nowHM)).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));if(!up[0])return '';
+  if(k==='nba'){const up=D.nba.filter(r=>keep(r)).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora));if(!up[0])return '';
     const day=up[0].data,sameDay=up.filter(r=>r.data===day||(r.data===addD(day,1)&&r.ora<'12:00'));
     return '<div class="day">Prossime partite (notte del '+fd(day)+')</div>'+sameDay.map(r=>nbaRow(r)).join('')}
   if(k==='el'){const rows=elList_all();return '<div class="day">Prossima giornata (solo italiane)</div>'+(rows.length?groupDays(rows,elRow):'<div class="note">Nessuna partita in calendario.</div>')}
   const up=lbaUp();if(!up[0]){const t=teamNext('lba','Treviso')||[];return '<div class="day">Prossima giornata</div>'+(t[0]?fxRow(t[0]):'<div class="note">Nessuna partita in calendario.</div>')}
   const g=up[0].g,rows=up.filter(r=>r.g===g);
-  return '<div class="day">Prossima giornata · '+g+'ª</div>'+groupDays(rows,lbaRow)+'<div class="note">Oggi incluse le partite già iniziate (risultati live non disponibili). «Orario da definire»: data nominale (domenica) dal calendario ufficiale, giorno e ora esatti non ancora pubblicati nelle fonti.</div>'}
+  return '<div class="day">Prossima giornata · '+g+'ª</div>'+groupDays(rows,lbaRow)+'<div class="note">Le partite restano in lista fino a 2 ore dopo l\'inizio (risultati live non disponibili). «Orario da definire»: data nominale (domenica) dal calendario ufficiale, giorno e ora esatti non ancora pubblicati nelle fonti.</div>'}
 function lbaFull(){const rows=lbaUp();if(!rows[0])return '';const gs=[...new Set(rows.map(r=>r.g))];
   return '<details><summary>Calendario completo LBA ('+gs.length+' giornate)</summary>'+gs.map(g=>'<div class="day">'+g+'ª giornata</div>'+groupDays(rows.filter(r=>r.g===g),lbaRow)).join('')+'<div class="note">Fonti: calendario ufficiale LBA (via backdoorpodcast.com); orari e canali da Sportal, Sportando, OA Sport, legabasket.it. Giornate 1–10 (già giocate) non incluse.</div></details>'}
 function addD(s,n){return new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10)}
